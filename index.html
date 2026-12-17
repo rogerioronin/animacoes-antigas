@@ -58,8 +58,8 @@
   <p id="vazio" hidden>Nenhum filme encontrado.</p>
   <noscript>Ative o JavaScript para ver a lista.</noscript>
 </main>
-<footer>“Baixar” abre o torrent do Internet Archive. “Onde assistir” abre a busca do JustWatch.</footer>
-<script src="filmes.js?v=7"></script>
+<footer>“Torrent” baixa o arquivo .torrent do Internet Archive. “Disponível aqui” abre a busca do JustWatch, que mostra em quais serviços o filme está.</footer>
+<script src="filmes.js?v=8"></script>
 <script>
   const simples = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -102,7 +102,7 @@
       };
       const nome = link({ className: "nome", textContent: `${f.nome} - ${f.ano} (${f.pais})` + (f.versao ? ` - ${f.versao}` : "") + (f.adulto ? " " : "") });
       if (f.adulto) nome.append(el("span", { className: "adulto", textContent: "+18" }));
-      const acao = link({ className: f.baixar ? "acao baixar" : "acao", textContent: f.baixar ? "Baixar" : "Onde assistir" });
+      const acao = link({ className: f.baixar ? "acao baixar" : "acao", textContent: f.baixar ? "Torrent" : "Disponível aqui" });
       const li = el("li"); li.append(nome, acao); ul.append(li);
     }
     $("lista").replaceChildren(lista);
