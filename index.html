@@ -7,12 +7,11 @@
 <meta name="description" content="Lista de animações lançadas até o ano 2000, em ordem alfabética.">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 11.5rem; }
   body { margin: 0; background: #ffe14d; color: #1b1b1b; font: 18px/1.45 system-ui, sans-serif; }
-  .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  h1, .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
   header { position: sticky; top: 0; background: #ffe14d; border-bottom: 1px solid #b89a1c; }
-  .topo { padding-top: 1.25rem; padding-bottom: .5rem; }
-  h1 { font-size: 1.5rem; margin: 0 0 .75rem; }
+  .topo { padding-top: .75rem; padding-bottom: .5rem; }
+  h1 { font-size: 1.5rem; padding-top: 1.25rem; }
   input { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid #6b5c1c; border-radius: 6px; background: #fff; color: inherit; }
   nav { display: flex; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8a7420 transparent; margin: .35rem -.5rem 0; }
   nav a { padding: .45rem .6rem; color: #123f8a; text-decoration: none; }
@@ -25,37 +24,36 @@
   li .baixar { color: #123f8a; font-weight: 600; }
   button { font: inherit; color: #123f8a; background: none; border: 0; padding: .65rem 0; cursor: pointer; }
   button:hover { text-decoration: underline; }
-  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding-top: 1rem; font-size: 1rem; }
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding-top: .35rem; font-size: 1rem; }
   .filtros label { display: flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
   .filtros select { font: inherit; color: inherit; background: #fff; border: 1px solid #6b5c1c; border-radius: 6px; padding: .4rem .5rem; max-width: 12rem; }
   .filtros input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: #123f8a; }
   .resultado { display: flex; align-items: baseline; gap: 1rem; color: #4d4420; font-size: 1rem; }
-  .resultado p { margin: .5rem 0 0; }
+  .resultado p { margin: .25rem 0 0; }
   .resultado button { padding: .35rem 0; }
   .adulto { color: #a31510; font-size: .85rem; font-weight: 600; white-space: nowrap; }
   :focus-visible { outline: 2px solid #123f8a; outline-offset: 2px; }
   #vazio { padding: 2rem 0; }
   footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #4d4420; }
   @media (max-width: 520px) {
-    .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; }
-    .filtros label:has(select) { flex-direction: column; align-items: stretch; gap: .2rem; }
-    .filtros select { max-width: none; width: 100%; }
+    .filtros { gap: 0 1rem; font-size: .95rem; }
+    .filtros select { max-width: 8.5rem; }
   }
 </style>
 </head>
 <body>
+<h1>Animações antigas</h1>
 <header><div class="topo">
-  <h1>Animações antigas</h1>
   <input id="busca" type="search" placeholder="Buscar por nome, ano ou país" aria-label="Buscar por nome, ano ou país" autocomplete="off">
   <nav id="letras" aria-label="Letras"></nav>
-</div></header>
-<main>
   <div class="filtros" role="group" aria-label="Filtros">
     <label>Década <select id="decada"><option value="">Todas</option></select></label>
     <label>País <select id="pais"><option value="">Todos</option></select></label>
     <label><input id="semAdulto" type="checkbox"> Esconder +18</label>
   </div>
   <div class="resultado"><p id="contagem" role="status"></p><button id="limpar" type="button" hidden>Limpar filtros</button></div>
+</div></header>
+<main>
   <div id="lista"></div>
   <p id="vazio" hidden>Nenhum filme encontrado.</p>
   <noscript>Ative o JavaScript para ver a lista.</noscript>
@@ -113,14 +111,24 @@
     $("contagem").textContent = achados.length === 1 ? "1 filme" : `${achados.length} filmes`;
     $("limpar").hidden = !($("busca").value || $("decada").value || $("pais").value || $("semAdulto").checked);
   }
-  $("busca").addEventListener("input", mostrar);
-  document.querySelector(".filtros").addEventListener("change", mostrar);
+  // Filtrou no meio da lista: volta ao começo dos resultados
+  function filtrar() {
+    mostrar();
+    const inicio = document.querySelector("h1").offsetHeight;
+    if (scrollY > inicio) scrollTo(0, inicio);
+  }
+  $("busca").addEventListener("input", filtrar);
+  document.querySelector(".filtros").addEventListener("change", filtrar);
   $("limpar").addEventListener("click", () => {
     for (const id of ["busca", "decada", "pais"]) $(id).value = "";
     $("semAdulto").checked = false;
-    mostrar();
+    filtrar();
     $("busca").focus();
   });
+  // Ao pular para uma letra, desconta a altura da parte presa no topo
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = document.querySelector("header").offsetHeight + 10 + "px";
+  }).observe(document.querySelector("header"));
   mostrar();
 </script>
 </body>
