@@ -92,7 +92,7 @@ const FILMES = [
   { nome: "Asterix e a Surpresa De César", ano: 1985, pais: "França" },
   { nome: "Asterix e Cleópatra", ano: 1968, pais: "França / Bélgica" },
   { nome: "Asterix Entre Os Bretões", ano: 1986, pais: "França" },
-  { nome: "Asterix o Gaulês", ano: 1967, pais: "França" },
+  { nome: "Asterix o Gaulês", ano: 1967, pais: "França", S", baixar: "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_archive.torrent" },
   { nome: "As Viagens De Gulliver", ano: 1939, pais: "Estados Unidos", versao: "EM INGLÊS", baixar: "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_archive.torrent" },
   { nome: "As Viagens De Gulliver", ano: 1983, pais: "Espanha" },
   { nome: "As Viagens De Gulliver", ano: 1996, pais: "Estados Unidos" },
