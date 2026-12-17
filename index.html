@@ -8,10 +8,12 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #ffe14d; color: #1b1b1b; font: 18px/1.45 system-ui, sans-serif; }
-  h1, .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .titulo, .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
   header { position: sticky; top: 0; background: #ffe14d; border-bottom: 1px solid #b89a1c; }
   .topo { padding-top: .75rem; padding-bottom: .5rem; }
-  h1 { font-size: 1.5rem; padding-top: 1.25rem; }
+  .titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1.25rem; }
+  .titulo a { color: #123f8a; font-size: 1rem; white-space: nowrap; }
+  h1 { font-size: 1.5rem; margin: 0; }
   input { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid #6b5c1c; border-radius: 6px; background: #fff; color: inherit; }
   nav { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8a7420 transparent; margin-top: .6rem; padding: 2px 2px .4rem; }
   nav a { flex: 1 0 1.9rem; max-width: 2.4rem; text-align: center; padding: .2rem 0; border: 1.5px solid #1b1b1b; border-radius: 5px; background: #ffb700; color: #1b1b1b; font-size: 1rem; font-weight: 700; text-decoration: none; }
@@ -43,13 +45,15 @@
   footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #4d4420; }
   @media (min-width: 740px) { nav { gap: .25rem; } nav a { flex-basis: 1.5rem; } }
   @media (max-width: 520px) {
+    h1 { font-size: 1.25rem; white-space: nowrap; }
+    .titulo a { font-size: .95rem; }
     .filtros { gap: 0 1rem; font-size: .95rem; }
     .filtros select { max-width: 8.5rem; }
   }
 </style>
 </head>
 <body>
-<h1>Animações antigas</h1>
+<div class="titulo"><h1>Animações antigas</h1><a href="sobre.html">Sobre e contato</a></div>
 <header><div class="topo">
   <input id="busca" type="search" placeholder="Buscar por nome, ano ou país" aria-label="Buscar por nome, ano ou país" autocomplete="off">
   <nav id="letras" aria-label="Letras"></nav>
@@ -122,7 +126,7 @@
   // Filtrou no meio da lista: volta ao começo dos resultados
   function filtrar() {
     mostrar();
-    const inicio = document.querySelector("h1").offsetHeight;
+    const inicio = document.querySelector(".titulo").offsetHeight;
     if (scrollY > inicio) scrollTo(0, inicio);
   }
   $("busca").addEventListener("input", filtrar);
