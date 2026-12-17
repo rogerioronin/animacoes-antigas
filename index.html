@@ -76,7 +76,7 @@
   <p id="vazio" hidden>Nenhum filme encontrado.</p>
   <noscript>Ative o JavaScript para ver a lista.</noscript>
 </main>
-<footer>O botão “Torrent” baixa o arquivo .torrent do Internet Archive. Quando não há arquivo para baixar, o botão mostra “Sem arquivo”.</footer>
+<footer>O botão “Torrent” baixa o arquivo .torrent do Internet Archive. Quando não há arquivo para baixar, ele abre a busca do filme no IMDb.</footer>
 <button id="subir" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>
   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -118,16 +118,14 @@
       }
       const nome = el("span", { className: "nome", textContent: `${f.nome} - ${f.ano} (${f.pais})` + (f.versao ? ` - ${f.versao}` : "") + (f.adulto ? " " : "") });
       if (f.adulto) nome.append(el("span", { className: "adulto", textContent: "+18" }));
-      // Sem arquivo para baixar, o botão só avisa
-      const acao = f.baixar
-        ? el("a", { className: "acao baixar", href: f.baixar, textContent: "Torrent" })
-        : el("button", { type: "button", className: "acao", textContent: "Torrent" });
-      if (f.baixar) acao.setAttribute("aria-label", `Torrent: ${f.nome}`);
-      else acao.addEventListener("click", () => {
-        acao.textContent = "Sem arquivo";
-        clearTimeout(acao.volta);
-        acao.volta = setTimeout(() => { acao.textContent = "Torrent"; }, 1500);
+      // Sem arquivo para baixar, o botão abre a busca do filme no IMDb
+      const titulo = f.nome.replace(/ - Versão .*$/, "").replace(/ - /g, " ");
+      const acao = el("a", {
+        className: "acao", textContent: "Torrent",
+        href: f.baixar || "https://www.imdb.com/find/?s=tt&q=" + encodeURIComponent(`${titulo} ${f.ano}`)
       });
+      if (!f.baixar) { acao.target = "_blank"; acao.rel = "noopener"; }
+      acao.setAttribute("aria-label", f.baixar ? `Torrent: ${f.nome}` : `Torrent: ${f.nome} (abre o IMDb)`);
       const li = el("li"); li.append(nome, acao); ul.append(li);
     }
     $("lista").replaceChildren(lista);
