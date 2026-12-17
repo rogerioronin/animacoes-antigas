@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANIMAÇÕES ANTIGAS</title>
 <meta name="description" content="Lista de animações lançadas até o ano 2000, em ordem alfabética.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffe14d; color: #1b1b1b; font: 18px/1.45 system-ui, sans-serif; }
-  .titulo, .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  body { margin: 0; background: #ffe14d; color: #1b1b1b; font: 18px/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+  .titulo, .topo, main, footer { max-width: 110rem; margin: 0 auto; padding: 0 clamp(1rem, 2.5vw, 2.5rem); }
   header { position: sticky; top: 0; background: #ffe14d; border-bottom: 1px solid #b89a1c; }
   .topo { padding-top: .75rem; padding-bottom: .5rem; }
   .titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding-top: 1.25rem; }
@@ -19,7 +22,8 @@
   nav a { flex: 1 0 1.9rem; max-width: 2.4rem; text-align: center; padding: .2rem 0; border: 1.5px solid #1b1b1b; border-radius: 5px; background: #ffb700; color: #1b1b1b; font-size: 1rem; font-weight: 700; text-decoration: none; }
   nav a:hover { background: #ffc933; }
   h2 { font-size: 1rem; color: #4d4420; margin: 1.75rem 0 .25rem; }
-  ul { list-style: none; margin: 0; padding: 0; }
+  /* Uma coluna no celular; duas ou mais conforme a tela alarga */
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); column-gap: 3rem; }
   li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid #dcbc2e; }
   li .nome, li a { padding: .65rem 0; }
   li a { text-decoration: none; }
@@ -45,8 +49,7 @@
   :focus-visible { outline: 2px solid #123f8a; outline-offset: 2px; }
   #vazio { padding: 2rem 0; }
   footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #4d4420; }
-  /* Em telas largas fica ao lado da lista; nas estreitas, no canto */
-  #subir { position: fixed; bottom: 1.25rem; right: max(1rem, calc(50vw - 26.5rem)); width: 3rem; height: 3rem; padding: 0; border: 2px solid #1b1b1b; border-radius: 50%; background: #ffb700; color: #1b1b1b; box-shadow: 2px 2px 0 #1b1b1b; }
+  #subir { position: fixed; bottom: 1.25rem; right: 1.25rem; width: 3rem; height: 3rem; padding: 0; border: 2px solid #1b1b1b; border-radius: 50%; background: #ffb700; color: #1b1b1b; box-shadow: 2px 2px 0 #1b1b1b; }
   #subir:not([hidden]) { display: grid; place-items: center; }
   #subir:hover { background: #ffc933; }
   #subir:active { transform: translate(2px, 2px); box-shadow: none; }
