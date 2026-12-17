@@ -21,7 +21,8 @@
   h2 { font-size: 1rem; color: #4d4420; margin: 1.75rem 0 .25rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid #dcbc2e; }
-  li a { color: inherit; text-decoration: none; padding: .65rem 0; }
+  li .nome, li a { padding: .65rem 0; }
+  li a { text-decoration: none; }
   li a:hover { text-decoration: underline; }
   li .acao { flex: none; font-size: .85rem; color: #4d4420; }
   li .baixar { color: #123f8a; font-weight: 600; }
@@ -119,9 +120,10 @@
         if (!f.baixar) { a.target = "_blank"; a.rel = "noopener"; }
         return a;
       };
-      const nome = link({ className: "nome", textContent: `${f.nome} - ${f.ano} (${f.pais})` + (f.versao ? ` - ${f.versao}` : "") + (f.adulto ? " " : "") });
+      const nome = el("span", { className: "nome", textContent: `${f.nome} - ${f.ano} (${f.pais})` + (f.versao ? ` - ${f.versao}` : "") + (f.adulto ? " " : "") });
       if (f.adulto) nome.append(el("span", { className: "adulto", textContent: "+18" }));
       const acao = link({ className: f.baixar ? "acao baixar" : "acao", textContent: f.baixar ? "Torrent" : "Disponível aqui" });
+      acao.setAttribute("aria-label", `${acao.textContent}: ${f.nome}`);
       const li = el("li"); li.append(nome, acao); ul.append(li);
     }
     $("lista").replaceChildren(lista);
