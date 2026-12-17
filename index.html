@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animações antigas</title>
+<meta name="description" content="Lista de animações lançadas até o ano 2000, em ordem alfabética.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 11.5rem; }
+  body { margin: 0; background: #fff; color: #1b1b1b; font: 18px/1.45 system-ui, sans-serif; }
+  .topo, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; }
+  .topo { padding-top: 1.25rem; padding-bottom: .5rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .75rem; }
+  input { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid #767676; border-radius: 6px; background: #fff; color: inherit; }
+  nav { display: flex; overflow-x: auto; margin: .35rem -.5rem 0; }
+  nav a { padding: .45rem .6rem; color: #1a4fa3; text-decoration: none; }
+  h2 { font-size: 1rem; color: #666; margin: 1.75rem 0 .25rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #eee; color: inherit; text-decoration: none; }
+  li a:hover .nome, nav a:hover { text-decoration: underline; }
+  .acao { flex: none; font-size: .85rem; color: #666; }
+  .baixar { color: #1a4fa3; font-weight: 600; }
+  .adulto { color: #b3261e; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  :focus-visible { outline: 2px solid #1a4fa3; outline-offset: 2px; }
+  #vazio { padding: 2rem 0; }
+  footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #666; }
+</style>
+</head>
+<body>
+<header><div class="topo">
+  <h1>Animações antigas</h1>
+  <input id="busca" type="search" placeholder="Buscar por nome, ano ou país" aria-label="Buscar por nome, ano ou país" autocomplete="off">
+  <nav id="letras" aria-label="Letras"></nav>
+</div></header>
+<main>
+  <div id="lista"></div>
+  <p id="vazio" role="status" hidden>Nenhum filme encontrado.</p>
+  <noscript>Ative o JavaScript para ver a lista.</noscript>
+</main>
+<footer>“Baixar” abre o torrent do Internet Archive. “Onde assistir” abre a busca do JustWatch.</footer>
+<script src="filmes.js?v=4"></script>
+<script>
+  const simples = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+  const $ = id => document.getElementById(id);
+  const filmes = [...FILMES].sort((a, b) =>
+    a.nome.localeCompare(b.nome, "pt-BR", { numeric: true }) || a.ano - b.ano);
+
+  function mostrar() {
+    const partes = simples($("busca").value).split(/\s+/).filter(Boolean);
+    const achados = filmes.filter(f => {
+      const texto = simples([f.nome, f.ano, f.pais, f.versao || "", f.adulto ? "+18" : ""].join(" "));
+      return partes.every(p => texto.includes(p));
+    });
+    const lista = document.createDocumentFragment(), letras = document.createDocumentFragment();
+    let atual, ul;
+    for (const f of achados) {
+      const inicial = simples(f.nome)[0].toUpperCase();
+      const letra = /[A-Z]/.test(inicial) ? inicial : "#";
+      if (letra !== atual) {
+        atual = letra;
+        const id = "letra-" + (letra === "#" ? "0" : letra);
+        lista.append(el("h2", { id, textContent: letra }), ul = el("ul"));
+        letras.append(el("a", { href: "#" + id, textContent: letra }));
+      }
+      const a = el("a", { href: f.baixar || "https://www.justwatch.com/br/busca?q=" + encodeURIComponent(f.nome.replace(/ - Versão .*$/, "").replace(/ - /g, " ")) });
+      if (!f.baixar) { a.target = "_blank"; a.rel = "noopener"; }
+      a.append(
+        el("span", { className: "nome", textContent: `${f.nome} - ${f.ano} (${f.pais})` + (f.versao ? ` - ${f.versao}` : "") + (f.adulto ? " " : "") }),
+        el("span", { className: f.baixar ? "acao baixar" : "acao", textContent: f.baixar ? "Baixar" : "Onde assistir" }));
+      if (f.adulto) a.firstChild.append(el("span", { className: "adulto", textContent: "+18" }));
+      const li = el("li"); li.append(a); ul.append(li);
+    }
+    $("lista").replaceChildren(lista);
+    $("letras").replaceChildren(letras);
+    $("vazio").hidden = achados.length > 0;
+  }
+  $("busca").addEventListener("input", mostrar);
+  mostrar();
+</script>
+</body>
+</html>
