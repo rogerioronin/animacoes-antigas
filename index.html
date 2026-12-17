@@ -13,13 +13,14 @@
   .topo { padding-top: .75rem; padding-bottom: .5rem; }
   h1 { font-size: 1.5rem; padding-top: 1.25rem; }
   input { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid #6b5c1c; border-radius: 6px; background: #fff; color: inherit; }
-  nav { display: flex; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8a7420 transparent; margin: .35rem -.5rem 0; }
-  nav a { padding: .45rem .6rem; color: #123f8a; text-decoration: none; }
+  nav { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8a7420 transparent; margin-top: .6rem; padding: 2px 2px .4rem; }
+  nav a { flex: 1 0 1.9rem; max-width: 2.4rem; text-align: center; padding: .2rem 0; border: 1.5px solid #1b1b1b; border-radius: 5px; background: #ffb700; color: #1b1b1b; font-size: 1rem; font-weight: 700; text-decoration: none; }
+  nav a:hover { background: #ffc933; }
   h2 { font-size: 1rem; color: #4d4420; margin: 1.75rem 0 .25rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid #dcbc2e; }
   li a { color: inherit; text-decoration: none; padding: .65rem 0; }
-  li a:hover, nav a:hover { text-decoration: underline; }
+  li a:hover { text-decoration: underline; }
   li .acao { flex: none; font-size: .85rem; color: #4d4420; }
   li .baixar { color: #123f8a; font-weight: 600; }
   button { font: inherit; color: #123f8a; background: none; border: 0; padding: .65rem 0; cursor: pointer; }
@@ -28,13 +29,19 @@
   .filtros label { display: flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
   .filtros select { font: inherit; color: inherit; background: #fff; border: 1px solid #6b5c1c; border-radius: 6px; padding: .4rem .5rem; max-width: 12rem; }
   .filtros input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: #123f8a; }
-  .resultado { display: flex; align-items: baseline; gap: 1rem; color: #4d4420; font-size: 1rem; }
+  .resultado { display: flex; align-items: baseline; white-space: nowrap; gap: 1rem; color: #4d4420; font-size: 1rem; }
   .resultado p { margin: .25rem 0 0; }
   .resultado button { padding: .35rem 0; }
+  .resultado #sortear { margin-left: auto; padding: .3rem .8rem; border: 2px solid #1b1b1b; border-radius: 6px; background: #ffb700; color: #1b1b1b; font-weight: 700; box-shadow: 2px 2px 0 #1b1b1b; }
+  .resultado #sortear:hover { background: #ffc933; text-decoration: none; }
+  .resultado #sortear:active { transform: translate(2px, 2px); box-shadow: none; }
+  .resultado #sortear:disabled { opacity: .5; cursor: default; text-decoration: none; }
+  li.sorteado { background: #fff; box-shadow: .6rem 0 0 #fff, -.6rem 0 0 #fff; border-bottom-color: transparent; }
   .adulto { color: #a31510; font-size: .85rem; font-weight: 600; white-space: nowrap; }
   :focus-visible { outline: 2px solid #123f8a; outline-offset: 2px; }
   #vazio { padding: 2rem 0; }
   footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #4d4420; }
+  @media (min-width: 740px) { nav { gap: .25rem; } nav a { flex-basis: 1.5rem; } }
   @media (max-width: 520px) {
     .filtros { gap: 0 1rem; font-size: .95rem; }
     .filtros select { max-width: 8.5rem; }
@@ -51,7 +58,7 @@
     <label>País <select id="pais"><option value="">Todos</option></select></label>
     <label><input id="semAdulto" type="checkbox"> Esconder +18</label>
   </div>
-  <div class="resultado"><p id="contagem" role="status"></p><button id="limpar" type="button" hidden>Limpar filtros</button></div>
+  <div class="resultado"><p id="contagem" role="status"></p><button id="limpar" type="button" hidden>Limpar</button><button id="sortear" type="button">Me surpreenda</button></div>
 </div></header>
 <main>
   <div id="lista"></div>
@@ -109,6 +116,7 @@
     $("letras").replaceChildren(letras);
     $("vazio").hidden = achados.length > 0;
     $("contagem").textContent = achados.length === 1 ? "1 filme" : `${achados.length} filmes`;
+    $("sortear").disabled = !achados.length;
     $("limpar").hidden = !($("busca").value || $("decada").value || $("pais").value || $("semAdulto").checked);
   }
   // Filtrou no meio da lista: volta ao começo dos resultados
@@ -124,6 +132,17 @@
     $("semAdulto").checked = false;
     filtrar();
     $("busca").focus();
+  });
+  // Sorteia entre os filmes que estão na tela, sem repetir o último
+  $("sortear").addEventListener("click", () => {
+    const anterior = document.querySelector("li.sorteado");
+    const itens = [...document.querySelectorAll("#lista li")];
+    const opcoes = itens.length > 1 ? itens.filter(li => li !== anterior) : itens;
+    const li = opcoes[Math.floor(Math.random() * opcoes.length)];
+    anterior?.classList.remove("sorteado");
+    li.classList.add("sorteado");
+    li.scrollIntoView({ block: "center" });
+    li.querySelector("a").focus({ preventScroll: true });
   });
   // Ao pular para uma letra, desconta a altura da parte presa no topo
   new ResizeObserver(() => {
