@@ -10,7 +10,7 @@
                     Sem "baixar", o clique abre a busca de onde assistir.
 */
 const FILMES = [
-  { nome: "1001 Histórias Do Pernalonga", ano: 1982, pais: "Estados Unidos" },
+  { nome: "1001 Histórias Do Pernalonga", ano: 1982, pais: "Estados Unidos" versao: "LEGENDADO", baixar: "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_archive.torrent" },
   { nome: "101 Dálmatas", ano: 1961, pais: "Estados Unidos" },
   { nome: "20.000 Léguas Submarinas", ano: 1973, pais: "Estados Unidos" },
   { nome: "30.000 Milhas Submarinas", ano: 1970, pais: "Japão" },
