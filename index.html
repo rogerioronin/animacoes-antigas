@@ -43,6 +43,11 @@
   :focus-visible { outline: 2px solid #123f8a; outline-offset: 2px; }
   #vazio { padding: 2rem 0; }
   footer { padding-top: 2rem; padding-bottom: 3rem; font-size: .85rem; color: #4d4420; }
+  /* Em telas largas fica ao lado da lista; nas estreitas, no canto */
+  #subir { position: fixed; bottom: 1.25rem; right: max(1rem, calc(50vw - 26.5rem)); width: 3rem; height: 3rem; padding: 0; border: 2px solid #1b1b1b; border-radius: 50%; background: #ffb700; color: #1b1b1b; box-shadow: 2px 2px 0 #1b1b1b; }
+  #subir:not([hidden]) { display: grid; place-items: center; }
+  #subir:hover { background: #ffc933; }
+  #subir:active { transform: translate(2px, 2px); box-shadow: none; }
   @media (min-width: 740px) { nav { gap: .25rem; } nav a { flex-basis: 1.5rem; } }
   @media (max-width: 520px) {
     h1 { font-size: 1.15rem; white-space: nowrap; }
@@ -70,6 +75,9 @@
   <noscript>Ative o JavaScript para ver a lista.</noscript>
 </main>
 <footer>“Torrent” baixa o arquivo .torrent do Internet Archive. “Disponível aqui” abre a busca do JustWatch, que mostra em quais serviços o filme está.</footer>
+<button id="subir" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+</button>
 <script src="filmes.js?v=8"></script>
 <script>
   const simples = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -147,6 +155,12 @@
     li.classList.add("sorteado");
     li.scrollIntoView({ block: "center" });
     li.querySelector("a").focus({ preventScroll: true });
+  });
+  // Voltar ao topo: aparece depois de rolar
+  addEventListener("scroll", () => { $("subir").hidden = scrollY < 400; }, { passive: true });
+  $("subir").addEventListener("click", () => {
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: 0, behavior: calmo ? "auto" : "smooth" });
   });
   // Ao pular para uma letra, desconta a altura da parte presa no topo
   new ResizeObserver(() => {
